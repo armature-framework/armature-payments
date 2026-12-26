@@ -65,7 +65,9 @@ full = ["stripe", "paypal", "braintree"]
 
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
-armature-testkit = { path = "../armature-testkit" }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop" }
 # Used to build a `reqwest::Response` in-process so the status-carrying transport
 # error arm in `From<reqwest::Error>` is reachable from a test.
 http = "1"
